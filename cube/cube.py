@@ -1,38 +1,3 @@
-"""
-3x3x3 Rubik's cube: facelet model, 18 moves (half-turn metric), cost function.
-
-STATE
-    A state is a `bytes` object of length 54. state[i] is the colour (0..5) of
-    sticker i. `bytes` is immutable and hashable, so states can go straight
-    into sets and dicts (BFS visited sets, the paper's HashMap, ...).
-
-STICKER NUMBERING (Kociemba order U, R, F, D, L, B; 9 stickers per face)
-    Each face is read row by row as you look straight at it, with this net:
-
-                  U0 U1 U2
-                  U3 U4 U5
-                  U6 U7 U8
-        L0 L1 L2  F0 F1 F2  R0 R1 R2  B0 B1 B2
-        L3 L4 L5  F3 F4 F5  R3 R4 R5  B3 B4 B5
-        L6 L7 L8  F6 F7 F8  R6 R7 R8  B6 B7 B8
-                  D0 D1 D2
-                  D3 D4 D5
-                  D6 D7 D8
-
-    Index = 9 * face_index + position, with U=0, R=1, F=2, D=3, L=4, B=5.
-    So U0..U8 = 0..8, R0..R8 = 9..17, F = 18..26, D = 27..35, L = 36..44,
-    B = 45..53. The centre of each face (position 4) never moves.
-
-MOVES
-    18 moves: U U2 U' D D2 D' F F2 F' B B2 B' L L2 L' R R2 R'.
-    "X"  = 90 degrees clockwise when looking at face X,
-    "X2" = 180 degrees, "X'" = 90 degrees anticlockwise.
-    Internally every move is a permutation P of 0..53:
-        new_state[j] = state[P[j]].
-    The permutations are computed from 3-D geometry (not typed by hand), which
-    removes the usual source of bugs.
-"""
-
 from __future__ import annotations
 
 import random
