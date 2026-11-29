@@ -1,0 +1,191 @@
+from __future__ import annotations
+
+import random
+from operator import itemgetter
+
+FACES = "URFDLB"                     # face order used for sticker numbering
+COLOUR_NAMES = "WRGYOB"              # U white, R red, F green, D yellow, L orange, B blue
+
+# Outward normal of each face (x to the right, y up, z towards the viewer).
+NORMAL = {
+    "U": (0, 1, 0), "D": (0, -1, 0),
+    "R": (1, 0, 0), "L": (-1, 0, 0),
+    "F": (0, 0, 1), "B": (0, 0, -1),
+}
+
+# For reading each face: (row direction, column direction). Row 0 is at the
+# "top" of the face as drawn in the net above; column 0 at its left.
+# position p = 3*r + c,  sticker point = normal + (1-r)*up + (c-1)*right
+_FACE_FRAME = {
+    #       up vector    right vector
+    "U": ((0, 0, -1), (1, 0, 0)),    # seen from above, F at the bottom
+    "R": ((0, 1, 0), (0, 0, -1)),
+    "F": ((0, 1, 0), (1, 0, 0)),
+    "D": ((0, 0, 1), (1, 0, 0)),     # seen from below, F at the top
+    "L": ((0, 1, 0), (0, 0, 1)),
+    "B": ((0, 1, 0), (-1, 0, 0)),
+}
+
+
+def _add(*vs):
+    return tuple(sum(c) for c in zip(*vs))
+
+
+def _scale(k, v):
+    return tuple(k * c for c in v)
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+# Each sticker = (cubie position, normal). Cubie position has coordinates in {-1,0,1}.
+STICKERS: list[tuple[tuple[int, int, int], tuple[int, int, int]]] = []
+for _f in FACES:
+    _n = NORMAL[_f]
+    _up, _right = _FACE_FRAME[_f]
+    for _r in range(3):
+        for _c in range(3):
+            _pos = _add(_n, _scale(1 - _r, _up), _scale(_c - 1, _right))
+            STICKERS.append((_pos, _n))
+
+_INDEX = {s: i for i, s in enumerate(STICKERS)}
+
+
+def _rotate_clockwise(v, n):
+    # Rodrigues with theta = -90deg: v' = -(n x v) + n (n.v)
+    return _add(_scale(-1, _cross(n, v)), _scale(_dot(n, v), n))
+
+
+def _quarter_turn_perm(face: str) -> tuple[int, ...]:
+    n = NORMAL[face]
+    perm = list(range(54))
+    for i, (pos, nor) in enumerate(STICKERS):
+        if _dot(pos, n) == 1:                     # sticker is in the turning layer
+            j = _INDEX[(_rotate_clockwise(pos, n), _rotate_clockwise(nor, n))]
+            perm[j] = i                           # sticker i moves to place j
+    return tuple(perm)
+
+
+def _compose(p, q):
+    return tuple(p[q[j]] for j in range(54))
+
+
+# 18 moves
+
+MOVE_NAMES: list[str] = []
+MOVE_PERMS: dict[str, tuple[int, ...]] = {}
+for _f in "UDFBLR":
+    _p1 = _quarter_turn_perm(_f)
+    _p2 = _compose(_p1, _p1)
+    _p3 = _compose(_p2, _p1)
+    for _suffix, _p in (("", _p1), ("2", _p2), ("'", _p3)):
+        MOVE_NAMES.append(_f + _suffix)
+        MOVE_PERMS[_f + _suffix] = _p
+
+# itemgetter makes applying a move fast (C speed instead of a Python loop)
+_GETTERS = {m: itemgetter(*p) for m, p in MOVE_PERMS.items()}
+
+INVERSE_MOVE = {m: (m[0] if m.endswith("'") else m if m.endswith("2") else m + "'")
+                for m in MOVE_NAMES}
+
+OPPOSITE = {"U": "D", "D": "U", "F": "B", "B": "F", "L": "R", "R": "L"}
+
+
+# Public API
+def solved() -> bytes:
+    """The solved cube."""
+    return bytes(i // 9 for i in range(54))
+
+
+SOLVED = solved()
+
+
+def apply_move(state: bytes, move: str) -> bytes:
+    return bytes(_GETTERS[move](state))
+
+
+def parse(sequence: str | list[str]) -> list[str]:
+    if isinstance(sequence, list):
+        moves = sequence
+    else:
+        moves = sequence.replace("’", "'").replace("′", "'").split()
+    for m in moves:
+        if m not in MOVE_PERMS:
+            raise ValueError(f"unknown move {m!r}")
+    return moves
+
+
+def apply_sequence(state: bytes, sequence: str | list[str]) -> bytes:
+    for m in parse(sequence):
+        state = apply_move(state, m)
+    return state
+
+
+def inverse(sequence: str | list[str]) -> str:
+    return " ".join(INVERSE_MOVE[m] for m in reversed(parse(sequence)))
+
+
+def is_solved(state: bytes) -> bool:
+    return state == SOLVED
+
+
+def cost(state: bytes) -> int:
+    return sum(a != b for a, b in zip(state, SOLVED))
+
+
+def allowed_after(last: str | None) -> list[str]:
+    if last is None:
+        return MOVE_NAMES
+    f = last[0]
+    out = []
+    for m in MOVE_NAMES:
+        g = m[0]
+        if g == f:
+            continue
+        if g == OPPOSITE[f] and "UFL".find(g) >= 0:   # g is the 'first' of its pair
+            continue
+        out.append(m)
+    return out
+
+
+def random_scramble(length: int, seed: int | None = None) -> str:
+    rng = random.Random(seed)
+    moves: list[str] = []
+    last = None
+    for _ in range(length):
+        last = rng.choice(allowed_after(last))
+        moves.append(last)
+    return " ".join(moves)
+
+
+def to_string(state: bytes) -> str:
+    c = [COLOUR_NAMES[x] for x in state]
+
+    def row(face, r):
+        b = 9 * FACES.index(face) + 3 * r
+        return " ".join(c[b:b + 3])
+
+    lines = []
+    for r in range(3):
+        lines.append(" " * 8 + row("U", r))
+    for r in range(3):
+        lines.append("  ".join(row(f, r) for f in "LFRB"))
+    for r in range(3):
+        lines.append(" " * 8 + row("D", r))
+    return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    s = random_scramble(10, seed=2026)
+    print("Scramble:", s)
+    st = apply_sequence(SOLVED, s)
+    print(to_string(st))
+    print("cost =", cost(st))
+    print("solved again after inverse:", is_solved(apply_sequence(st, inverse(s))))
