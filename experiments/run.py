@@ -5,7 +5,6 @@ import random
 import sys
 import time
 import tracemalloc
-from functools import partial
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -13,15 +12,12 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from cube.cube import SOLVED, apply_sequence, is_solved, parse, random_scramble
-
-def mock_bfs_solve(state: bytes, max_depth: int, sleep_sec: float = 0.001):
-    time.sleep(sleep_sec)
-    return ["U"] * max_depth, 18 ** min(max_depth, 2)
+from search import bfs_solve
 
 
-def get_solver(name: str, mock_sleep: float = 0.001):
+def get_solver(name: str):
     solvers = {
-        "bfs": partial(mock_bfs_solve, sleep_sec=mock_sleep),  # Đổi thành bfs_solve khi có T06
+        "bfs": bfs_solve,
         # "iddfs": iddfs_solve,
         # "bidirectional": bidirectional_solve,
     }
@@ -42,30 +38,35 @@ def generate_scrambles(lengths: list[int], num_per_length: int, seed: int):
     return dataset
 
 
-def _worker(algo_name: str, state: bytes, max_depth: int, mock_sleep: float, queue: mp.Queue):
-    solver = get_solver(algo_name, mock_sleep=mock_sleep)
-    tracemalloc.start()
-    t0 = time.perf_counter()
+def _worker(algo_name: str, state: bytes, max_depth: int, queue: mp.Queue):
+    try:
+        solver = get_solver(algo_name)
+        tracemalloc.start()
+        t0 = time.perf_counter()
 
-    solution, nodes_expanded = solver(state, max_depth=max_depth)
+        solution, nodes_expanded = solver(state, max_depth=max_depth)
 
-    elapsed = time.perf_counter() - t0
-    _, peak_bytes = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
+        elapsed = time.perf_counter() - t0
+        _, peak_bytes = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
 
-    queue.put({
-        "solution": solution,
-        "nodes_expanded": nodes_expanded,
-        "time_sec": elapsed,
-        "peak_memory_kb": peak_bytes / 1024.0,
-    })
+        queue.put({
+            "error": None,
+            "solution": solution,
+            "nodes_expanded": nodes_expanded,
+            "time_sec": elapsed,
+            "peak_memory_kb": peak_bytes / 1024.0,
+        })
+    except Exception as exc:
+        tracemalloc.stop()
+        queue.put({"error": repr(exc)})
 
 
-def run_with_timeout(algo_name: str, state: bytes, max_depth: int, time_limit: float, mock_sleep: float):
+def run_with_timeout(algo_name: str, state: bytes, max_depth: int, time_limit: float):
     queue = mp.Queue()
     proc = mp.Process(
         target=_worker,
-        args=(algo_name, state, max_depth, mock_sleep, queue),
+        args=(algo_name, state, max_depth, queue),
     )
     proc.start()
     proc.join(timeout=time_limit)
@@ -83,7 +84,12 @@ def run_with_timeout(algo_name: str, state: bytes, max_depth: int, time_limit: f
             "peak_memory_kb": "",
         }
 
+    if queue.empty():
+        raise RuntimeError(f"Worker exited unexpectedly with code {proc.exitcode}")
     res = queue.get()
+    if res.get("error"):
+        raise RuntimeError(f"Worker failed: {res['error']}")
+
     sol = res["solution"]
     if sol is not None:
         moves = parse(sol)
@@ -113,7 +119,7 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--time-limit", type=float, default=120.0)
     parser.add_argument("--output", type=Path, default=Path("results.csv"))
-    parser.add_argument("--mock-sleep", type=float, default=0.001)
+    parser.add_argument("--append", action="store_true", help="Append to existing output CSV instead of overwriting")
     return parser.parse_args()
 
 
@@ -138,8 +144,9 @@ def main():
         "peak_memory_kb",
     ]
 
-    write_header = not args.output.exists()
-    with args.output.open("a", newline="", encoding="utf-8") as f:
+    mode = "a" if args.append else "w"
+    write_header = (not args.append) or (not args.output.exists()) or (args.output.stat().st_size == 0)
+    with args.output.open(mode, newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         if write_header:
             writer.writeheader()
@@ -150,7 +157,6 @@ def main():
                 state,
                 max_depth=length,
                 time_limit=args.time_limit,
-                mock_sleep=args.mock_sleep,
             )
             writer.writerow({
                 "algorithm": args.algo,
