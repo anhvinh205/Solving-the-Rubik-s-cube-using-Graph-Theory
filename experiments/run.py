@@ -6,19 +6,20 @@ import sys
 import time
 import tracemalloc
 from pathlib import Path
+from queue import Empty
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from cube.cube import SOLVED, apply_sequence, is_solved, parse, random_scramble
-from search import bfs_solve
+from search import bfs_solve, iddfs_solve
 
 
 def get_solver(name: str):
     solvers = {
         "bfs": bfs_solve,
-        # "iddfs": iddfs_solve,
+        "iddfs": iddfs_solve,
         # "bidirectional": bidirectional_solve,
     }
     if name not in solvers:
@@ -58,7 +59,8 @@ def _worker(algo_name: str, state: bytes, max_depth: int, queue: mp.Queue):
             "peak_memory_kb": peak_bytes / 1024.0,
         })
     except Exception as exc:
-        tracemalloc.stop()
+        if tracemalloc.is_tracing():
+            tracemalloc.stop()
         queue.put({"error": repr(exc)})
 
 
@@ -84,9 +86,10 @@ def run_with_timeout(algo_name: str, state: bytes, max_depth: int, time_limit: f
             "peak_memory_kb": "",
         }
 
-    if queue.empty():
+    try:
+        res = queue.get(timeout=1.0)
+    except Empty:
         raise RuntimeError(f"Worker exited unexpectedly with code {proc.exitcode}")
-    res = queue.get()
     if res.get("error"):
         raise RuntimeError(f"Worker failed: {res['error']}")
 
