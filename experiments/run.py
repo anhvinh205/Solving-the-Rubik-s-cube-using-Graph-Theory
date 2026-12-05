@@ -13,13 +13,13 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from cube.cube import SOLVED, apply_sequence, is_solved, parse, random_scramble
-from search import bfs_solve
+from search import bfs_solve, iddfs_solve
 
 
 def get_solver(name: str):
     solvers = {
         "bfs": bfs_solve,
-        # "iddfs": iddfs_solve,
+        "iddfs": iddfs_solve,
         # "bidirectional": bidirectional_solve,
     }
     if name not in solvers:
