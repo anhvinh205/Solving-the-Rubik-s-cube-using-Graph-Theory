@@ -1,0 +1,302 @@
+algorithm,scramble_length,trial,seed,scramble,solved,valid,timed_out,solution_length,time_sec,nodes_expanded,peak_memory_kb
+bfs,1,0,2026,U2,True,True,False,1,5.5e-05,1,0.95
+bfs,1,1,2026,R,True,True,False,1,0.000115,1,3.47
+bfs,1,2,2026,D,True,True,False,1,5.6e-05,1,1.45
+bfs,1,3,2026,R2,True,True,False,1,0.00017,1,3.26
+bfs,1,4,2026,U2,True,True,False,1,7.4e-05,1,0.95
+bfs,1,5,2026,B2,True,True,False,1,8.1e-05,1,2.43
+bfs,1,6,2026,U,True,True,False,1,4.5e-05,1,1.04
+bfs,1,7,2026,B2,True,True,False,1,8.2e-05,1,2.43
+bfs,1,8,2026,U',True,True,False,1,3.3e-05,1,0.83
+bfs,1,9,2026,B2,True,True,False,1,8.3e-05,1,2.43
+bfs,1,10,2026,L',True,True,False,1,8.7e-05,1,2.71
+bfs,1,11,2026,D2,True,True,False,1,4.8e-05,1,1.21
+bfs,1,12,2026,U2,True,True,False,1,4.3e-05,1,0.95
+bfs,1,13,2026,U,True,True,False,1,4.8e-05,1,1.04
+bfs,1,14,2026,R,True,True,False,1,0.000133,1,3.47
+bfs,1,15,2026,U',True,True,False,1,3.7e-05,1,0.83
+bfs,1,16,2026,D',True,True,False,1,4.2e-05,1,1.12
+bfs,1,17,2026,L,True,True,False,1,9.4e-05,1,2.99
+bfs,1,18,2026,R2,True,True,False,1,0.000104,1,3.26
+bfs,1,19,2026,L',True,True,False,1,8.9e-05,1,2.71
+bfs,1,20,2026,D',True,True,False,1,4.6e-05,1,1.12
+bfs,1,21,2026,D',True,True,False,1,4.8e-05,1,1.12
+bfs,1,22,2026,U2,True,True,False,1,3.9e-05,1,0.95
+bfs,1,23,2026,D',True,True,False,1,4.6e-05,1,1.12
+bfs,1,24,2026,F2,True,True,False,1,6.8e-05,1,1.67
+bfs,1,25,2026,U2,True,True,False,1,7e-05,1,0.95
+bfs,1,26,2026,U,True,True,False,1,5e-05,1,1.04
+bfs,1,27,2026,B',True,True,False,1,8e-05,1,2.16
+bfs,1,28,2026,L,True,True,False,1,9.6e-05,1,2.99
+bfs,1,29,2026,B2,True,True,False,1,0.00013,1,2.43
+bfs,1,30,2026,D2,True,True,False,1,5e-05,1,1.21
+bfs,1,31,2026,R,True,True,False,1,0.000112,1,3.47
+bfs,1,32,2026,R',True,True,False,1,0.000101,1,3.12
+bfs,1,33,2026,F',True,True,False,1,5.8e-05,1,1.53
+bfs,1,34,2026,F',True,True,False,1,6e-05,1,1.53
+bfs,1,35,2026,D,True,True,False,1,5.6e-05,1,1.45
+bfs,1,36,2026,F,True,True,False,1,7.2e-05,1,1.81
+bfs,1,37,2026,R,True,True,False,1,0.000111,1,3.47
+bfs,1,38,2026,R,True,True,False,1,0.000111,1,3.47
+bfs,1,39,2026,D2,True,True,False,1,4.9e-05,1,1.21
+bfs,1,40,2026,F',True,True,False,1,5.8e-05,1,1.53
+bfs,1,41,2026,B',True,True,False,1,7.8e-05,1,2.16
+bfs,1,42,2026,R',True,True,False,1,0.000108,1,3.12
+bfs,1,43,2026,U,True,True,False,1,4.4e-05,1,1.04
+bfs,1,44,2026,U,True,True,False,1,6.8e-05,1,1.04
+bfs,1,45,2026,B2,True,True,False,1,8.7e-05,1,2.43
+bfs,1,46,2026,R,True,True,False,1,0.000123,1,3.47
+bfs,1,47,2026,D2,True,True,False,1,9.3e-05,1,1.21
+bfs,1,48,2026,B2,True,True,False,1,8.3e-05,1,2.43
+bfs,1,49,2026,U,True,True,False,1,4.6e-05,1,1.04
+bfs,2,0,2026,D B2,True,True,False,2,0.000718,12,28.69
+bfs,2,1,2026,U F2,True,True,False,2,0.000946,9,22.09
+bfs,2,2,2026,L2 F2,True,True,False,2,0.000596,9,23.21
+bfs,2,3,2026,F L2,True,True,False,2,0.001233,15,39.46
+bfs,2,4,2026,F D,True,True,False,2,0.000441,7,19.11
+bfs,2,5,2026,F' B,True,True,False,2,0.000498,8,20.71
+bfs,2,6,2026,R B,True,True,False,2,0.000828,13,38.61
+bfs,2,7,2026,U2 F',True,True,False,2,0.000477,8,19.73
+bfs,2,8,2026,B' R,True,True,False,2,0.002033,19,47.68
+bfs,2,9,2026,B2 U,True,True,False,2,0.000405,4,10.67
+bfs,2,10,2026,F B,True,True,False,2,0.000996,10,25.18
+bfs,2,11,2026,U D',True,True,False,2,0.000261,4,9.72
+bfs,2,12,2026,F' U,True,True,False,2,0.000329,4,10.11
+bfs,2,13,2026,D2 F',True,True,False,2,0.000668,8,20.15
+bfs,2,14,2026,U' D,True,True,False,2,0.000193,2,4.58
+bfs,2,15,2026,U2 R2,True,True,False,2,0.002247,18,44.6
+bfs,2,16,2026,B L2,True,True,False,2,0.00209,15,39.88
+bfs,2,17,2026,L' F,True,True,False,2,0.000672,10,25.32
+bfs,2,18,2026,L2 D,True,True,False,2,0.000451,7,19.11
+bfs,2,19,2026,F2 B',True,True,False,2,0.000609,9,22.73
+bfs,2,20,2026,D2 B',True,True,False,2,0.000721,11,26.87
+bfs,2,21,2026,B2 L',True,True,False,2,0.000942,14,38.61
+bfs,2,22,2026,B2 L',True,True,False,2,0.000993,14,38.61
+bfs,2,23,2026,L' B,True,True,False,2,0.001016,13,38.61
+bfs,2,24,2026,D' L,True,True,False,2,0.001047,16,40.86
+bfs,2,25,2026,B' U,True,True,False,2,0.000279,4,10.53
+bfs,2,26,2026,B' L,True,True,False,2,0.001077,16,41.95
+bfs,2,27,2026,F' R,True,True,False,2,0.001261,19,47.26
+bfs,2,28,2026,B2 L,True,True,False,2,0.001103,16,42.09
+bfs,2,29,2026,L' U2,True,True,False,2,0.000227,3,9.26
+bfs,2,30,2026,D L,True,True,False,2,0.00109,16,41.14
+bfs,2,31,2026,L' D2,True,True,False,2,0.000975,6,14.49
+bfs,2,32,2026,D2 L,True,True,False,2,0.001106,16,41.0
+bfs,2,33,2026,R2 B2,True,True,False,2,0.000797,12,29.38
+bfs,2,34,2026,D B,True,True,False,2,0.000823,13,38.61
+bfs,2,35,2026,F D,True,True,False,2,0.000454,7,19.11
+bfs,2,36,2026,L2 U',True,True,False,2,0.000501,2,5.64
+bfs,2,37,2026,D R,True,True,False,2,0.001438,19,47.12
+bfs,2,38,2026,L2 F2,True,True,False,2,0.000598,9,23.21
+bfs,2,39,2026,L' F2,True,True,False,2,0.000616,9,23.07
+bfs,2,40,2026,L' D',True,True,False,2,0.000355,5,12.72
+bfs,2,41,2026,R2 U,True,True,False,2,0.000459,4,11.6
+bfs,2,42,2026,U F,True,True,False,2,0.000829,10,24.34
+bfs,2,43,2026,D' B',True,True,False,2,0.000687,11,26.73
+bfs,2,44,2026,R2 F2,True,True,False,2,0.000596,9,23.78
+bfs,2,45,2026,R' D2,True,True,False,2,0.000528,6,19.11
+bfs,2,46,2026,F L',True,True,False,2,0.000997,14,38.61
+bfs,2,47,2026,F D,True,True,False,2,0.000456,7,19.11
+bfs,2,48,2026,B2 L,True,True,False,2,0.001102,16,42.09
+bfs,2,49,2026,U F,True,True,False,2,0.000641,10,24.34
+bfs,3,0,2026,D' B2 L2,True,True,False,3,0.013184,207,619.17
+bfs,3,1,2026,L2 D F2,True,True,False,3,0.007715,121,310.95
+bfs,3,2,2026,R' U' B2,True,True,False,3,0.009915,158,384.72
+bfs,3,3,2026,D' F R,True,True,False,3,0.018502,259,654.07
+bfs,3,4,2026,D2 B R,True,True,False,3,0.016633,262,659.66
+bfs,3,5,2026,D F2 D2,True,True,False,3,0.004616,78,189.99
+bfs,3,6,2026,L' U2 B',True,True,False,3,0.008724,147,361.99
+bfs,3,7,2026,B L2 R',True,True,False,3,0.013199,209,619.17
+bfs,3,8,2026,U2 L' B,True,True,False,3,0.011176,176,419.12
+bfs,3,9,2026,U' B2 L2,True,True,False,3,0.015281,207,619.17
+bfs,3,10,2026,U B2 U',True,True,False,3,0.001907,27,77.27
+bfs,3,11,2026,R2 U R',True,True,False,3,0.021325,229,619.17
+bfs,3,12,2026,L' B' L,True,True,False,3,0.022442,221,619.17
+bfs,3,13,2026,U' R D2,True,True,False,3,0.005574,88,209.11
+bfs,3,14,2026,B' D' R',True,True,False,3,0.015414,230,619.17
+bfs,3,15,2026,F2 R U',True,True,False,3,0.002345,34,85.42
+bfs,3,16,2026,R2 D2 F2,True,True,False,3,0.010734,120,310.27
+bfs,3,17,2026,D2 B' U2,True,True,False,3,0.002567,41,98.83
+bfs,3,18,2026,D2 F2 B,True,True,False,3,0.007574,124,315.56
+bfs,3,19,2026,D2 L2 F',True,True,False,3,0.006631,111,310.27
+bfs,3,20,2026,L2 F2 B',True,True,False,3,0.007577,122,312.63
+bfs,3,21,2026,B' U2 R,True,True,False,3,0.015227,252,641.05
+bfs,3,22,2026,D2 F R',True,True,False,3,0.014758,235,619.17
+bfs,3,23,2026,R' U B2,True,True,False,3,0.010421,160,388.91
+bfs,3,24,2026,U2 R2 D',True,True,False,3,0.005343,75,183.21
+bfs,3,25,2026,R F2 D',True,True,False,3,0.006038,66,167.16
+bfs,3,26,2026,D2 R F,True,True,False,3,0.008797,145,357.52
+bfs,3,27,2026,R D R',True,True,False,3,0.014979,232,619.17
+bfs,3,28,2026,L2 R B2,True,True,False,3,0.012188,165,398.41
+bfs,3,29,2026,L' R2 D2,True,True,False,3,0.004401,83,200.33
+bfs,3,30,2026,F D' R',True,True,False,3,0.019149,230,619.17
+bfs,3,31,2026,B R2 F2,True,True,False,3,0.008268,129,327.58
+bfs,3,32,2026,R F2 U',True,True,False,3,0.002629,24,57.58
+bfs,3,33,2026,D2 F2 L2,True,True,False,3,0.012407,204,474.16
+bfs,3,34,2026,B D' R',True,True,False,3,0.018134,230,619.17
+bfs,3,35,2026,R F2 L',True,True,False,3,0.012114,189,445.65
+bfs,3,36,2026,L U R,True,True,False,3,0.036148,253,643.85
+bfs,3,37,2026,B' D' F2,True,True,False,3,0.00789,119,310.27
+bfs,3,38,2026,D R' D,True,True,False,3,0.011431,98,229.99
+bfs,3,39,2026,U' B' D2,True,True,False,3,0.007577,80,193.49
+bfs,3,40,2026,F' U F',True,True,False,3,0.006718,103,310.27
+bfs,3,41,2026,L' D2 R',True,True,False,3,0.014413,231,619.17
+bfs,3,42,2026,R B' L2,True,True,False,3,0.0131,206,619.17
+bfs,3,43,2026,U2 D B',True,True,False,3,0.010155,147,361.01
+bfs,3,44,2026,D2 F' B',True,True,False,3,0.006708,107,310.27
+bfs,3,45,2026,D2 L2 F',True,True,False,3,0.007459,111,310.27
+bfs,3,46,2026,L' D B',True,True,False,3,0.009308,151,369.11
+bfs,3,47,2026,L' B' U,True,True,False,3,0.003513,56,154.73
+bfs,3,48,2026,L F2 U,True,True,False,3,0.003391,54,154.73
+bfs,3,49,2026,D' F B,True,True,False,3,0.00852,139,344.48
+bfs,4,0,2026,D L2 D' L,True,True,False,4,0.43633,2871,6960.77
+bfs,4,1,2026,L2 B2 L B2,True,True,False,4,0.162519,2220,5657.28
+bfs,4,2,2026,U2 B L2 D',True,True,False,4,0.091832,964,2472.76
+bfs,4,3,2026,U2 B2 L2 D2,True,True,False,4,0.077349,1125,2792.02
+bfs,4,4,2026,R2 U' L2 U2,True,True,False,4,0.038766,593,1456.62
+bfs,4,5,2026,U2 B' L2 F',True,True,False,4,0.108595,1484,3501.02
+bfs,4,6,2026,R B' R U2,True,True,False,4,0.053759,656,1584.2
+bfs,4,7,2026,B2 L F2 D2,True,True,False,4,0.079751,1045,2633.27
+bfs,4,8,2026,D2 F L2 U,True,True,False,4,0.063585,799,1862.37
+bfs,4,9,2026,B2 D2 F2 B2,True,True,False,4,0.117415,1638,5081.96
+bfs,4,10,2026,F L U2 D2,True,True,False,4,0.035838,481,1236.8
+bfs,4,11,2026,R2 U' L2 R2,True,True,False,4,0.186893,2795,6786.69
+bfs,4,12,2026,B U' L F,True,True,False,4,0.109287,1886,5081.96
+bfs,4,13,2026,F' B D R',True,True,False,4,0.211625,3086,7362.54
+bfs,4,14,2026,B L' U R,True,True,False,4,0.293341,3380,10309.26
+bfs,4,15,2026,D' F U2 L',True,True,False,4,0.215252,2443,6098.26
+bfs,4,16,2026,R D B' R,True,True,False,4,0.230391,3472,10309.26
+bfs,4,17,2026,L' B2 L F',True,True,False,4,0.157733,1500,3531.13
+bfs,4,18,2026,R2 F2 L' U,True,True,False,4,0.117302,783,1833.89
+bfs,4,19,2026,L D' B2 D2,True,True,False,4,0.06936,1079,2707.11
+bfs,4,20,2026,L2 R2 B' U',True,True,False,4,0.021566,351,834.44
+bfs,4,21,2026,F U2 F D2,True,True,False,4,0.066344,1050,2641.79
+bfs,4,22,2026,F L D L,True,True,False,4,0.22343,2896,7008.53
+bfs,4,23,2026,F2 U' R U,True,True,False,4,0.077574,845,2472.76
+bfs,4,24,2026,R D2 L' B2,True,True,False,4,0.188762,2184,5591.51
+bfs,4,25,2026,U F' U2 R,True,True,False,4,0.309288,3359,10309.26
+bfs,4,26,2026,L2 R' F R2,True,True,False,4,0.249587,3300,10309.26
+bfs,4,27,2026,U2 F U2 F2,True,True,False,4,0.115016,1561,3660.18
+bfs,4,28,2026,U F D' F',True,True,False,4,0.086157,1390,3309.53
+bfs,4,29,2026,L2 F D2 B,True,True,False,4,0.150554,2320,5870.5
+bfs,4,30,2026,B2 L2 B' R2,True,True,False,4,0.248242,3312,10309.26
+bfs,4,31,2026,F2 B2 L2 F',True,True,False,4,0.119737,1482,3497.67
+bfs,4,32,2026,B U' R B',True,True,False,4,0.132073,2087,5409.97
+bfs,4,33,2026,U2 L2 R2 B,True,True,False,4,0.184112,2370,5962.24
+bfs,4,34,2026,L2 F L D',True,True,False,4,0.09273,976,2505.35
+bfs,4,35,2026,U' L D F',True,True,False,4,0.121246,1420,3380.65
+bfs,4,36,2026,F B' D2 F',True,True,False,4,0.101745,1402,3347.64
+bfs,4,37,2026,D2 R2 U' L2,True,True,False,4,0.224619,2634,6485.47
+bfs,4,38,2026,R F L2 B2,True,True,False,4,0.215984,2203,5627.12
+bfs,4,39,2026,R B2 R B,True,True,False,4,0.231903,2421,6059.16
+bfs,4,40,2026,L2 B2 D' F',True,True,False,4,0.148166,1392,3313.99
+bfs,4,41,2026,F' B2 R' D',True,True,False,4,0.077895,989,2528.4
+bfs,4,42,2026,F2 U F2 B2,True,True,False,4,0.127217,1636,3801.23
+bfs,4,43,2026,D B L U',True,True,False,4,0.025939,421,1235.61
+bfs,4,44,2026,D L' B2 L',True,True,False,4,0.222851,2567,6329.38
+bfs,4,45,2026,R2 U2 L D,True,True,False,4,0.11479,1293,3130.5
+bfs,4,46,2026,R2 D2 F' L',True,True,False,4,0.210547,2508,6221.15
+bfs,4,47,2026,R2 B L2 D',True,True,False,4,0.083648,964,2473.87
+bfs,4,48,2026,U2 D F2 R,True,True,False,4,0.299724,3438,10309.26
+bfs,4,49,2026,U R2 D2 R,True,True,False,4,0.403244,3408,10309.26
+bfs,5,0,2026,B2 U L2 U2 B,True,True,False,5,3.121953,30502,82413.85
+bfs,5,1,2026,R' F2 L' B' L,True,True,False,5,3.80059,39382,98080.08
+bfs,5,2,2026,B2 U D B2 L,True,True,False,5,3.520392,39488,98274.61
+bfs,5,3,2026,U2 R D' R U2,True,True,False,5,0.421698,8689,22198.14
+bfs,5,4,2026,U' L R' B2 U,True,True,False,5,0.558193,10160,25081.5
+bfs,5,5,2026,L2 U' D R' U,True,True,False,5,0.590375,10957,26654.99
+bfs,5,6,2026,B2 U2 L' D F,True,True,False,5,1.53199,24208,57871.5
+bfs,5,7,2026,B' D' F2 R' U2,True,True,False,5,0.617392,8408,21676.55
+bfs,5,8,2026,B2 L D R' B,True,True,False,5,2.292504,31921,83378.77
+bfs,5,9,2026,B2 U2 D F2 B',True,True,False,5,1.748433,21660,52883.97
+bfs,5,10,2026,F' U2 R D L',True,True,False,5,2.51937,33399,86124.4
+bfs,5,11,2026,D L2 F2 U L,True,True,False,5,3.008795,38077,95198.53
+bfs,5,12,2026,B2 R' F2 B R',True,True,False,5,3.395672,41658,102299.83
+bfs,5,13,2026,B' L' U D' F2,True,True,False,5,1.632826,20965,51595.57
+bfs,5,14,2026,B U' L2 F B',True,True,False,5,3.304981,24384,58198.56
+bfs,5,15,2026,B' R2 D' L2 F2,True,True,False,5,1.924475,22381,54221.94
+bfs,5,16,2026,U L' F2 R' F',True,True,False,5,1.51884,20182,49916.81
+bfs,5,17,2026,U2 B2 R' U' D',True,True,False,5,0.360589,3639,10309.26
+bfs,5,18,2026,F' L2 U' D' B2,True,True,False,5,2.631336,28021,82413.85
+bfs,5,19,2026,R2 D F' D2 L,True,True,False,5,3.593184,38381,96217.58
+bfs,5,20,2026,F2 U B' U' R',True,True,False,5,3.74484,40349,99869.11
+bfs,5,21,2026,R2 D' R F2 B,True,True,False,5,2.283229,22119,53734.57
+bfs,5,22,2026,U' B' L D2 B2,True,True,False,5,3.053216,28888,82413.85
+bfs,5,23,2026,U2 B L2 B L',True,True,False,5,3.500105,34435,88454.21
+bfs,5,24,2026,U B D B L,True,True,False,5,4.023139,39692,98654.03
+bfs,5,25,2026,B D R2 D' F2,True,True,False,5,2.289423,21300,52217.01
+bfs,5,26,2026,L2 R' B L R2,True,True,False,5,4.114229,40099,99406.4
+bfs,5,27,2026,R2 F D R B,True,True,False,5,3.151217,32239,83967.25
+bfs,5,28,2026,L' R' F U D2,True,True,False,5,0.931185,8996,22838.08
+bfs,5,29,2026,R2 D B' R F2,True,True,False,5,2.060466,23177,55952.03
+bfs,5,30,2026,F R2 B2 D' B,True,True,False,5,2.840041,30831,82413.85
+bfs,5,31,2026,L' B R F2 D,True,True,False,5,1.674381,16152,42048.97
+bfs,5,32,2026,U L U' D2 L,True,True,False,5,3.867243,37640,94385.08
+bfs,5,33,2026,L D2 F2 L2 U2,True,True,False,5,0.811058,8013,20879.68
+bfs,5,34,2026,U B2 D R' B',True,True,False,5,2.921537,27601,82413.85
+bfs,5,35,2026,U2 R2 U' R D',True,True,False,5,1.549702,13452,41221.72
+bfs,5,36,2026,L B' D' B' D,True,True,False,5,1.80124,16399,42509.59
+bfs,5,37,2026,U' R' U D2 F2,True,True,False,5,2.290032,20980,51622.38
+bfs,5,38,2026,D' F R' D' F2,True,True,False,5,2.032846,21291,52199.97
+bfs,5,39,2026,F U B U' R,True,True,False,5,4.912168,44689,108407.37
+bfs,5,40,2026,B' R2 B L' U',True,True,False,5,0.431632,5229,12837.07
+bfs,5,41,2026,U B2 D2 F' D',True,True,False,5,1.23708,11502,27766.65
+bfs,5,42,2026,D L' F2 R F,True,True,False,5,2.670005,25797,61105.7
+bfs,5,43,2026,U D' R' F' U2,True,True,False,5,0.684057,6799,20568.1
+bfs,5,44,2026,F2 U2 B' U D',True,True,False,5,0.910012,8841,22549.76
+bfs,5,45,2026,F D' B2 U F2,True,True,False,5,1.892927,21055,51761.33
+bfs,5,46,2026,F2 B2 L F2 B2,True,True,False,5,2.351256,21922,53367.29
+bfs,5,47,2026,U2 F U B R',True,True,False,5,3.947637,42299,103484.33
+bfs,5,48,2026,U2 B R' B2 R',True,True,False,5,4.189465,42239,103373.73
+bfs,5,49,2026,D2 F' U D2 R,True,True,False,5,4.581059,44990,108964.29
+bfs,6,0,2026,D2 R2 B' U' B U2,True,True,False,6,10.286419,100843,238333.28
+bfs,6,1,2026,R2 D B' U B' L',True,True,False,6,52.091864,453139,1319986.69
+bfs,6,2,2026,R U' F L U2 F,True,True,False,6,32.936423,313827,779722.47
+bfs,6,3,2026,F U2 L U2 R' B,True,True,False,6,45.299345,424234,1319986.69
+bfs,6,4,2026,R D2 F U R2 B',True,True,False,6,37.17745,369236,886017.27
+bfs,6,5,2026,B L B L2 D2 L',True,True,False,6,46.45265,441853,1319986.69
+bfs,6,6,2026,F B2 L2 B' R U2,True,True,False,6,13.359326,116938,329219.88
+bfs,6,7,2026,B R2 D2 B' U D,True,True,False,6,12.791592,122283,329219.88
+bfs,6,8,2026,R' D R2 U' D F2,True,True,False,6,28.538127,274423,700497.5
+bfs,6,9,2026,F' U R' F' D' R,True,True,False,6,64.393018,601021,1505947.11
+bfs,6,10,2026,D' L2 B' L F' L2,True,True,False,6,51.392711,481962,1319986.69
+bfs,6,11,2026,F' R F2 D2 B2 R,True,True,False,6,65.520057,618139,1537606.52
+bfs,6,12,2026,B' R B2 R' U D',True,True,False,6,12.102873,119139,329219.88
+bfs,6,13,2026,F2 L' D R U' F',True,True,False,6,25.20994,241261,659641.19
+bfs,6,14,2026,R U L' D2 R' F2,True,True,False,6,38.401786,303489,757244.66
+bfs,6,15,2026,U' F2 U' L2 B2 L,True,True,False,6,72.031719,526332,1361018.07
+bfs,6,16,2026,R2 B D2 L R D',True,True,False,6,20.565263,174778,425195.7
+bfs,6,17,2026,U' L2 R D F' L,True,True,False,6,53.704262,516003,1341900.98
+bfs,6,18,2026,D R' B L' F' U2,True,True,False,6,9.618196,90228,217458.06
+bfs,6,19,2026,L2 F' B L2 B2 L',True,True,False,6,49.177575,456175,1319986.69
+bfs,6,20,2026,L2 F B2 R U2 D2,True,True,False,6,8.872538,86303,210195.5
+bfs,6,21,2026,L F' R2 U2 F2 U,True,True,False,6,13.31922,126804,330776.21
+bfs,6,22,2026,B' L' U2 D' F2 L2,True,True,False,6,51.446122,482715,1319986.69
+bfs,6,23,2026,U F' L R D R',True,True,False,6,58.254591,549640,1404081.88
+bfs,6,24,2026,R2 U2 B L' F2 B2,True,True,False,6,30.647553,291656,735368.18
+bfs,6,25,2026,B D2 B D2 F' D2,True,True,False,6,19.388738,182163,438853.31
+bfs,6,26,2026,F B2 L D2 B2 U',True,True,False,6,6.576454,64188,166702.39
+bfs,6,27,2026,F' U2 R B2 U2 F',True,True,False,6,25.677467,242737,659641.19
+bfs,6,28,2026,R2 F D L U2 D2,True,True,False,6,8.644591,85734,208642.6
+bfs,6,29,2026,L R F R2 D F',True,True,False,6,27.012601,252902,660660.13
+bfs,6,30,2026,L2 B2 L' B2 U R,True,True,False,6,63.841553,599547,1503208.18
+bfs,6,31,2026,F B L' B R2 D',True,True,False,6,17.836558,179101,433169.76
+bfs,6,32,2026,R2 U' R U2 D L',True,True,False,6,45.767698,433455,1319986.69
+bfs,6,33,2026,U' D2 L' R' U2 L,True,True,False,6,67.066963,504953,1319986.69
+bfs,6,34,2026,B' L' F' B R U',True,True,False,6,11.318455,81074,199600.19
+bfs,6,35,2026,L2 R' D B' D L,True,True,False,6,64.385419,513489,1337236.16
+bfs,6,36,2026,R' F D' R' B2 U,True,True,False,6,13.640081,135590,347042.04
+bfs,6,37,2026,F' B2 D' F2 L2 D',True,True,False,6,18.191081,170919,416391.54
+bfs,6,38,2026,U' B2 L2 R2 B' R,True,True,False,6,63.561893,616665,1534885.89
+bfs,6,39,2026,R2 D' L' F D F2,True,True,False,6,29.314028,286670,726170.51
+bfs,6,40,2026,L' F' D' L2 R' U,True,True,False,6,14.730949,143040,361994.14
+bfs,6,41,2026,U2 L' D' R2 B R',True,True,False,6,58.683392,564206,1431037.79
+bfs,6,42,2026,U B L2 D2 B2 U2,True,True,False,6,10.344967,99457,235771.85
+bfs,6,43,2026,U L' R' U2 L R,True,True,False,6,7.540806,75429,188755.11
+bfs,6,44,2026,B' L D L2 D F,True,True,False,6,34.838762,322708,796180.46
+bfs,6,45,2026,R D R B' R F',True,True,False,6,27.824063,273633,699035.94
+bfs,6,46,2026,D2 F2 L' U' F2 U',True,True,False,6,5.496033,55988,164257.47
+bfs,6,47,2026,D' L2 F R2 D' F2,True,True,False,6,29.766318,283808,720887.89
+bfs,6,48,2026,L' U2 F2 D2 F2 D',True,True,False,6,15.361983,156004,387294.57
+bfs,6,49,2026,B2 L2 D2 F2 D2 F2,True,True,False,6,29.980999,284269,721737.79
+bfs,7,0,2026,B2 U' B2 L2 B2 R2 D',False,False,True,,120.0,,

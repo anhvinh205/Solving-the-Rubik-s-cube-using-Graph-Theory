@@ -1,0 +1,10 @@
+algorithm,scramble_length,trial,seed,scramble,solved,valid,timed_out,solution_length,time_sec,nodes_expanded,peak_memory_kb
+bfs,1,0,2026,U2,True,True,False,1,4e-05,1,0.95
+bfs,1,1,2026,R,True,True,False,1,0.000119,1,3.47
+bfs,1,2,2026,D,True,True,False,1,5.3e-05,1,1.45
+bfs,2,0,2026,R2 U,True,True,False,2,0.000288,4,11.6
+bfs,2,1,2026,U2 B',True,True,False,2,0.000838,11,26.29
+bfs,2,2,2026,B2 L,True,True,False,2,0.001147,16,42.09
+bfs,3,0,2026,U D' L,True,True,False,3,0.027658,214,619.17
+bfs,3,1,2026,B2 R' F,True,True,False,3,0.019999,143,355.01
+bfs,3,2,2026,U' F U',True,True,False,3,0.00157,25,57.72

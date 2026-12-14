@@ -1,0 +1,10 @@
+started = 2026-12-14T17:22:17.959+07:00
+CPU = 13th Gen Intel(R) Core(TM) i5-1340P
+OS = Windows-10-10.0.26300-SP0
+Python = 3.11.9
+Git = 5fa0fef1ff8e0e05e14c13a3e7910885f381318b
+Branch = vinh-t19-verify
+Config = seed=2026, length=1..10, trials=50, timeout=120s, stop on first timeout
+RAM_GiB = 15.69
+Windows = Microsoft Windows 11 Home
+finished = 2026-12-14T18:24:49.571+07:00

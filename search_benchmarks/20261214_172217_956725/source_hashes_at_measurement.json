@@ -1,0 +1,23 @@
+{
+  "experiments/run.py": "1bb54ffd9fc7ae40fc9fc113576577242c3a3cfc106c5c6bd2f385cfa587b6e5",
+  "experiments/t19.py": "5e3c93f5ce95053b35f3cbd964135b6b2836f8eddbb0c870a320d8b7a25569bf",
+  "results.csv": "ab95823138a329d9f4a9fc0ce5da8565cb50796516c335ee296e8c81556d9fa6",
+  "cube/__init__.py": "697044bbd2a78e0cdb48103a8f7cc35b447131f86ae97e38708d817fc59b403b",
+  "cube/cube.py": "912bfc24dafd33ba2ec163e2988fb40d755e5cccb380fda8ec7b98d2e9f4ab97",
+  "search/__init__.py": "d355c3eb2855fe09048d28b785c50982bbb968fa7e86c7e5dae17a142ab5c859",
+  "search/backtree.py": "4bd66cdc778776cb58b4c51c8852015ce549bd0898b1788b8ee5657bd0b317d2",
+  "search/bfs.py": "b4295703884b70509823a1d122d08c6096356d5fb5b77f230d534cc54265aa2d",
+  "search/bidirectional.py": "5fa763fa92ee6e994f62c3619da19116c79ec989748f9fd12a87e86992347bbd",
+  "search/dls.py": "b920bfba5782b4ee5954930b5ce95a72d4480e8dbcdba317d6e96dca66ceec4b",
+  "search/iddfs.py": "1e2c2be7046df4267133ec449b95d4c864fa843e43c8bf086ad0e54f73067e94",
+  "tests/test_backtree.py": "132013f1f0618060e4701cc153b3fbe6359abbf639ae012aaa208a5704304c0d",
+  "tests/test_bfs.py": "a0356df2fd26aac19436dc506ac7f565d13734a0f02c92d3d63b08994a691c17",
+  "tests/test_bidirectional.py": "cf1bb21a841184bc872e835bedca3009f590122cf589b8c915be21f4bbc19a2b",
+  "tests/test_cube.py": "c4d2d07ea2c607a1d6520e969755ccf7a0f1f61eaad1d746a01d0beb4ba53b5d",
+  "tests/test_dls.py": "1768f35efaf71143a1bf73baed00643502f35f4d9a40b50ebce77d833b433c85",
+  "tests/test_e1_layer_counts.py": "b5a723d1d7cd9293f4a8b9c4b8515c069fa867e946347f0c6ad102eabca357e2",
+  "tests/test_e2_table1.py": "13bd54506b951006cf9a84f220a4deffe0e566127875076ad2afacc7a24e1651",
+  "tests/test_iddfs.py": "03d4b6945835d7eab01d32e7b5ae6f6d36037a6cd56365d42302260096ffa914",
+  "tests/test_run.py": "9a9b4049fce9cb712aaeedaefd8c7640e06526ed0ac57dee8096122edf23d04b",
+  "tests/test_t19.py": "ed1555bc8bf16c3ccee9c82e4636cdeb53cad08894a7a24a9e3d1849473c140b"
+}

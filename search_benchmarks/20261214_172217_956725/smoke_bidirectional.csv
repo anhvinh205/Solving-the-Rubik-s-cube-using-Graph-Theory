@@ -1,0 +1,10 @@
+algorithm,scramble_length,trial,seed,scramble,solved,valid,timed_out,solution_length,time_sec,nodes_expanded,peak_memory_kb
+bidirectional,1,0,2026,U2,True,True,False,1,6.4e-05,1,1.12
+bidirectional,1,1,2026,R,True,True,False,1,0.000133,1,3.63
+bidirectional,1,2,2026,D,True,True,False,1,6.5e-05,1,1.61
+bidirectional,2,0,2026,R2 U,True,True,False,2,0.000242,2,6.52
+bidirectional,2,1,2026,U2 B',True,True,False,2,0.000146,2,3.93
+bidirectional,2,2,2026,B2 L,True,True,False,2,0.000179,2,5.68
+bidirectional,3,0,2026,U D' L,True,True,False,3,0.001226,17,43.98
+bidirectional,3,1,2026,B2 R' F,True,True,False,3,0.000807,11,28.99
+bidirectional,3,2,2026,U' F U',True,True,False,3,0.000246,3,8.14
