@@ -42,7 +42,7 @@ def test_generate_scrambles_is_deterministic():
         assert state == apply_sequence(SOLVED, scramble_str)
 
 
-@pytest.mark.parametrize("algorithm", ["bfs", "iddfs"])
+@pytest.mark.parametrize("algorithm", ["bfs", "iddfs", "bidirectional"])
 def test_run_with_timeout_solves_short_scramble(algorithm):
     state = apply_sequence(SOLVED, "R U")
     res = run_with_timeout(algorithm, state, max_depth=2, time_limit=10.0)

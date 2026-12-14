@@ -21,7 +21,7 @@ def comparison_cases():
             yield scramble
 
 
-@pytest.mark.parametrize("scramble", comparison_cases())
+@pytest.mark.parametrize("scramble", list(comparison_cases()))
 def test_matches_bfs(scramble):
     state = apply_sequence(SOLVED, scramble)
     limit = len(scramble.split())
