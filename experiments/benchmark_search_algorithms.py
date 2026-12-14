@@ -155,12 +155,17 @@ def validate_phase(out, phase, measure):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--verify", type=Path, help="Check an existing run without remeasuring")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify", type=Path, help="Check an existing run without remeasuring")
+    mode.add_argument("--output-dir", type=Path, default=ROOT / "search_benchmarks",
+                      help="New or empty results directory (default: search_benchmarks)")
     args = parser.parse_args()
     measure = args.verify is None
     if measure:
-        out = ROOT / "search_benchmarks" / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-        out.mkdir(parents=True, exist_ok=False)
+        out = args.output_dir.resolve()
+        if out.exists() and (not out.is_dir() or any(out.iterdir())):
+            parser.error(f"{out} is not empty. Use --output-dir with a new directory.")
+        out.mkdir(parents=True, exist_ok=True)
         print("Output:", out, flush=True)
         record_environment(out)
     else:
