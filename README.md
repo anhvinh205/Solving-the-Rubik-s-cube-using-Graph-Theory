@@ -5,7 +5,7 @@ Python 3.10 or newer.
 
 ```
 pip install pytest numpy
-python -m pytest -q        # should print: 81 passed
+python -m pytest -q        # run the complete test suite
 python demo.py             # scrambles a cube, prints it, undoes it
 ```
 
@@ -63,5 +63,73 @@ Smoke-test the benchmark integration without replacing `results.csv`:
 
 ```bash
 python experiments/run.py --algo bidirectional --min-len 1 --max-len 4 \
-  --num-scrambles 2 --seed 2026 --output /tmp/rubik_m3_smoke.csv
+  --num-scrambles 2 --seed 2026 --output rubik_m3_smoke.csv
 ```
+
+## Comparing BFS, IDDFS and bidirectional search (research question 2)
+
+From the Git working tree, run the unit tests first. Then run the benchmark with
+one command. A complete run can take over an hour.
+
+```bash
+python -B -m pytest -q -p no:cacheprovider
+python -B -u experiments/benchmark_search_algorithms.py --output-dir my_benchmark
+```
+
+The published data is in [search_benchmarks](search_benchmarks/). The runner writes
+directly to that directory by default and refuses to overwrite an existing run.
+The example uses a separate folder named `my_benchmark` to protect the published data.
+The runner records
+the system, Git revision, source hashes and runner diff. It first runs nine small
+cases per solver (lengths 1–3, three trials per length, 10 seconds per attempt).
+Each returned solution is replayed. If every check passes, the main experiment
+runs BFS, IDDFS and bidirectional BFS sequentially, each on the same seeded
+sequence of 50 trials per length, lengths 1–10, seed 2026. Repeated scrambles
+are allowed. A half turn is one move. A scramble's length is an upper bound
+on its shortest solution.
+
+Each solver stops at its first 120-second timeout. The timed-out trial is
+recorded and the next solver starts independently. Unattempted trials appear
+only in the coverage counts. A run can be complete under this rule with
+fewer than 1,500 rows. Process errors and invalid solutions fail the check.
+Keep the failed run for diagnosis and use a new output folder if retrying.
+
+- `results.csv` **inside the run directory** contains the three main CSVs in
+  execution order. Keep the root `results.csv` as the T09 reference.
+- `coverage.csv` reports attempted, valid, timed out and unrun trials per length.
+- `main_*.jsonl` records the actual move lists alongside metrics for replay.
+  Timeout rows use null moves and blank solution lengths, node counts and memory.
+- `machine_specs.txt`, `timeline.txt`, logs and hashes document the run.
+  On Windows the **Windows** line is the OS name detected by CIM.
+
+To recheck the published results without measuring again, use the commands
+below with the same source snapshot. Source hashes are
+byte-exact, including line endings. Keep the source files unchanged throughout
+the run and verification.
+
+```bash
+python -B experiments/benchmark_search_algorithms.py --verify search_benchmarks
+python -B experiments/verify_shortest_solutions.py search_benchmarks
+```
+
+The second check uses exhaustive BFS over the 18 moves to rule out shorter
+solutions. It works from the saved evidence and the cube model without calling
+the three measured solvers. It may take several seconds.
+
+For a single solver use a new CSV path, for example
+
+```bash
+python -B experiments/run.py --algo bfs --min-len 1 --max-len 4 --num-scrambles 50 --seed 2026 --time-limit 120 --stop-on-timeout --output sample.csv --evidence sample.jsonl
+```
+
+Keep seed and trial count fixed for consistent overlapping ranges. An existing
+CSV is protected unless `--append` is explicitly supplied. Append does not skip
+existing trials. Evidence files must always be new. `--no-stop-on-timeout`
+continues after a timeout and changes the protocol.
+
+`time_sec` measures successful solver calls with Python allocation tracing
+enabled. The timeout caps the parent's wait for the worker and is not a
+successful solve time. `peak_memory_kb` is the peak of allocations tracked
+by Python's tracemalloc divided by 1024 (KiB), not total process RAM. For
+head-to-head comparisons use matched, successful inputs only and report
+coverage alongside the measurements.

@@ -2,7 +2,7 @@
 
 **Đã hoàn thành theo quy tắc dừng ở lần hết thời gian đầu tiên của từng thuật toán.** Trong 1.500 lượt dự kiến, chương trình đã thử 1.102 lượt, tìm được 1.100 lời giải tối ưu và ghi 2 lượt hết thời gian. 398 lượt còn lại chưa chạy.
 
-Bản đo độc lập ngày 14/12/2026 trên nhánh `vinh-t19-verify`, mã nguồn gốc `5fa0fef1ff8e0e05e14c13a3e7910885f381318b`. Thư mục lần đo là `search_benchmarks/20261214_172217_956725`. Mã chạy có thay đổi cục bộ so với commit gốc. Có thể đối chiếu với `runner_changes.patch`, `source_hashes.json` và các tệp Python đi kèm.
+Bản đo độc lập ngày 14/12/2026 trên nhánh `vinh-t19-verify`, mã nguồn gốc `5fa0fef1ff8e0e05e14c13a3e7910885f381318b`. Thư mục lần đo là `search_benchmarks`. Mã chạy có thay đổi cục bộ so với commit gốc. Có thể đối chiếu với `runner_changes.patch`, `source_hashes.json` và các tệp Python đi kèm.
 
 ## Kết quả chính
 
@@ -79,8 +79,8 @@ Dùng `results.csv` và `coverage.csv` ngay cạnh báo cáo này. Tệp `result
 Từ thư mục gốc bản đo, chạy các lệnh sau để kiểm tra mà không đo lại.
 
 ```powershell
-python -B experiments/benchmark_search_algorithms.py --verify search_benchmarks/20261214_172217_956725
-python -B experiments/verify_shortest_solutions.py search_benchmarks/20261214_172217_956725
+python -B experiments/benchmark_search_algorithms.py --verify search_benchmarks
+python -B experiments/verify_shortest_solutions.py search_benchmarks
 ```
 
 Mã SHA-256 của CSV tổng hợp là `b63079a937001d77edfb8a5e073e21ed322741cadd5790f09563664c167ff04e`.
