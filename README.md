@@ -44,3 +44,24 @@ demo/          interactive viewer
 - Never change `cube/` without telling the group and re-running all tests.
 - One branch per person; merge by pull request reviewed by another member.
 - `python -m pytest -q` must pass before every merge.
+
+## M3: bidirectional search
+
+`search.bidirectional_solve(state, max_depth=10)` uses alternating layers of
+breadth-first search from the scramble and the solved cube. It returns a shortest
+move list (or `None` within the depth limit) and the number of nodes expanded
+across both frontiers.
+
+Run the T16 acceptance check (seed 2026; 10 distinct scrambles at each length
+1–10, with IDDFS comparisons through length 7):
+
+```bash
+python experiments/verify_t16_bidirectional_search.py --workers 4
+```
+
+Smoke-test the benchmark integration without replacing `results.csv`:
+
+```bash
+python experiments/run.py --algo bidirectional --min-len 1 --max-len 4 \
+  --num-scrambles 2 --seed 2026 --output /tmp/rubik_m3_smoke.csv
+```
