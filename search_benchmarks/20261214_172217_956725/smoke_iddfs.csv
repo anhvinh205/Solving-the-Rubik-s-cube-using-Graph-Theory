@@ -1,0 +1,10 @@
+algorithm,scramble_length,trial,seed,scramble,solved,valid,timed_out,solution_length,time_sec,nodes_expanded,peak_memory_kb
+iddfs,1,0,2026,U2,True,True,False,1,4.5e-05,1,1.19
+iddfs,1,1,2026,R,True,True,False,1,0.000268,1,1.19
+iddfs,1,2,2026,D,True,True,False,1,8.5e-05,1,1.19
+iddfs,2,0,2026,R2 U,True,True,False,2,0.000295,5,1.71
+iddfs,2,1,2026,U2 B',True,True,False,2,0.000786,12,1.71
+iddfs,2,2,2026,B2 L,True,True,False,2,0.00087,17,1.71
+iddfs,3,0,2026,U D' L,True,True,False,3,0.008915,231,2.32
+iddfs,3,1,2026,B2 R' F,True,True,False,3,0.00581,154,2.32
+iddfs,3,2,2026,U' F U',True,True,False,3,0.001246,28,2.32
