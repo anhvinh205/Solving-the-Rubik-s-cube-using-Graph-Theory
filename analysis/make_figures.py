@@ -521,6 +521,8 @@ def main(argv=None) -> int:
             if r is not None:
                 numbers[macro_name(short, "Reach")] = str(r)
             for key, col in (("time", "median_time_s"), ("mem", "median_peak_mem_kib")):
+                if key == "mem" and label == "IDDFS":
+                    continue  # IDDFS memory grows linearly O(k), not exponentially
                 f = fit_growth(summary, label, col, args.fit_min_k, args.fit_min_success)
                 if not f:
                     continue

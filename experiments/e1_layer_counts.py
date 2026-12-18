@@ -1,6 +1,13 @@
 """Count states per depth with BFS"""
 import csv
 import os
+import sys
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from cube import SOLVED, MOVE_NAMES, apply_move, allowed_after
 
 

@@ -1,7 +1,14 @@
 """Reproduce the paper's Table 1."""
 import csv
 import os
+import sys
 from collections import Counter
+from pathlib import Path
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 from cube import SOLVED, MOVE_NAMES, apply_move, cost
 
 ALL_LEVELS: tuple[int, ...] = (3, 4, 5)
