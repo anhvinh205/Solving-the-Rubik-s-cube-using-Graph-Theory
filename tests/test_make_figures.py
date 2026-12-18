@@ -206,6 +206,7 @@ def test_main_writes_all_outputs(tmp_path):
         assert (out / name).stat().st_size > 0, name
     tex = (out / "numbers.tex").read_text()
     assert "\\newcommand{\\GrowthExact}" in tex and "\\BFSReach" in tex
+    assert "\\IDDFSMemAtTwenty" not in tex
 
 
 def test_main_without_results_still_draws_state_counts(tmp_path):

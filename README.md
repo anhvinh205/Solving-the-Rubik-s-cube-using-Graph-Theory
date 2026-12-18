@@ -103,9 +103,9 @@ Keep the failed run for diagnosis and use a new output folder if retrying.
   On Windows the **Windows** line is the OS name detected by CIM.
 
 To recheck the published results without measuring again, use the commands
-below with the same source snapshot. Source hashes are
-byte-exact, including line endings. Keep the source files unchanged throughout
-the run and verification.
+below. Verification checks every file recorded in `source_hashes.json` (allowing
+LF or CRLF line endings across platforms). Keep the benchmarked source files
+unchanged throughout the run and verification.
 
 ```bash
 python -B experiments/benchmark_search_algorithms.py --verify search_benchmarks

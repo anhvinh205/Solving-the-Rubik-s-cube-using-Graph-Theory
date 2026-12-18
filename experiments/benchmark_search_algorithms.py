@@ -58,6 +58,19 @@ def snapshot():
     return {p.relative_to(ROOT).as_posix(): sha(p) for p in paths}
 
 
+def matches_manifest(manifest):
+    for rel, expected in manifest.items():
+        path = ROOT / rel
+        if not path.is_file():
+            return False
+        raw = path.read_bytes()
+        lf = raw.replace(b"\r\n", b"\n")
+        crlf = lf.replace(b"\n", b"\r\n")
+        if expected not in {hashlib.sha256(b).hexdigest() for b in (raw, lf, crlf)}:
+            return False
+    return True
+
+
 def record_environment(out):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -171,10 +184,12 @@ def main():
     else:
         out = args.verify.resolve()
     manifest = json.loads((out / "source_hashes.json").read_text(encoding="utf-8"))
-    check(snapshot() == manifest, "Source files or the T09 CSV changed")
+    check(snapshot() == manifest if measure else matches_manifest(manifest),
+          "Source files or the T09 CSV changed")
     validate_phase(out, "smoke", measure)
     rows, coverage = validate_phase(out, "main", measure)
-    check(snapshot() == manifest, "Source files or the T09 CSV changed during execution")
+    check(snapshot() == manifest if measure else matches_manifest(manifest),
+          "Source files or the T09 CSV changed during execution")
     for filename, fields, data in [("results.csv", COLUMNS, rows),
                                    ("coverage.csv", list(coverage[0]), coverage)]:
         if measure:
