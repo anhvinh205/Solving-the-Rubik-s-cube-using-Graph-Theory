@@ -4,7 +4,7 @@
 Python 3.10 or newer.
 
 ```
-pip install pytest numpy
+pip install pytest numpy scipy matplotlib
 python -m pytest -q        # run the complete test suite
 python demo.py             # scrambles a cube, prints it, undoes it
 ```
@@ -133,3 +133,32 @@ successful solve time. `peak_memory_kb` is the peak of allocations tracked
 by Python's tracemalloc divided by 1024 (KiB), not total process RAM. For
 head-to-head comparisons use matched, successful inputs only and report
 coverage alongside the measurements.
+
+## Figures and numbers for the report (T21)
+
+`analysis/make_figures.py` builds the figures and numbers of analyses A1 and A2
+from `data/layer_counts.csv` (T05) and `search_benchmarks/results.csv` (T19).
+Run it from the repository root:
+
+```bash
+python -m pytest -q tests/test_make_figures.py
+python analysis/make_figures.py --out report/figures
+```
+
+It writes to `report/figures/`:
+
+| File | Content |
+|---|---|
+| `fig_state_counts.pdf/.png` | Exact positions per depth against the paper's 18·15^(d−1), and each estimate divided by the exact count |
+| `fig_search_growth.pdf/.png` | Median time (with an exponential fit extended to k = 20) and median peak Python memory per scramble length |
+| `summary_by_depth.csv` | Per algorithm and length: runs, success rate, median time, nodes, memory (KiB), solution length, effective branching factor |
+| `fits.csv` | Each fit: range used, growth per move, R², value at k = 20 |
+| `numbers.tex` | `\newcommand` macros for the report, for example `\GrowthExact`, `\BFSReach`, `\BidirTimeAtTwenty` |
+
+A run counts as solved only if `solved` and `valid` are true and `timed_out` is
+false. The time fit uses lengths 3 and up where every run was solved, because
+at lengths with time-outs the median of the finished runs is too low
+(`--fit-min-k`, `--fit-min-success`). Values at k = 20 are extrapolations far
+beyond the data and only show the order of magnitude. Memory is the
+`tracemalloc` peak in KiB, not total process RAM. The test data in
+`tests/test_make_figures.py` is synthetic and must not be quoted.
